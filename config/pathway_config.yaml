@@ -1,0 +1,80 @@
+# =====================================
+# Pathway Configuration File
+# =====================================
+# Defines data processing pathways and execution settings
+
+pathways:
+
+  # ---------------------------------
+  # Data Ingestion
+  # ---------------------------------
+  data_ingestion:
+    source_type: "kafka"
+    bootstrap_servers: "${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}"
+    topic: "raw_data"
+    consumer_group: "data_pipeline_group"
+    batch_size: 1000
+    polling_interval_ms: 5000
+    auto_offset_reset: "latest"
+
+  # ---------------------------------
+  # Data Transformation
+  # ---------------------------------
+  data_transformation:
+    processors:
+      - name: "filter_active_records"
+        type: "filter"
+        conditions:
+          - field: "status"
+            operator: "equals"
+            value: "active"
+
+      - name: "enrich_with_user_metadata"
+        type: "enrich"
+        lookup_table: "user_metadata"
+        join_key: "user_id"
+        join_type: "left"
+
+      - name: "aggregate_metrics"
+        type: "aggregate"
+        group_by:
+          - "category"
+          - "region"
+        metrics:
+          - field: "amount"
+            function: "sum"
+          - field: "*"
+            function: "count"
+
+  # ---------------------------------
+  # Data Output
+  # ---------------------------------
+  data_output:
+    destination_type: "database"
+    connection_string: "${DB_CONNECTION_STRING}"  # REQUIRED
+    table_name: "processed_data"
+    batch_size: 500
+    upsert: true
+    flush_interval_ms: 3000
+
+  # ---------------------------------
+  # Error Handling
+  # ---------------------------------
+  error_handling:
+    retry:
+      max_attempts: 3
+      delay_ms: 1000
+      backoff_strategy: "exponential"
+    dead_letter_queue:
+      enabled: true
+      topic: "failed_records"
+
+  # ---------------------------------
+  # Monitoring & Health
+  # ---------------------------------
+  monitoring:
+    metrics_enabled: true
+    log_level: "INFO"
+    health_check:
+      enabled: true
+      interval_ms: 30000

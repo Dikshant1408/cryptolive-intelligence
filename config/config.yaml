@@ -1,0 +1,46 @@
+# ===============================
+# Application Configuration
+# ===============================
+app:
+  name: "MyApplication"
+  version: "1.0.0"
+  host: "0.0.0.0"
+  port: 8080
+  environment: "development"   # development | staging | production
+
+# ===============================
+# Database Configuration
+# ===============================
+database:
+  host: "${DB_HOST:localhost}"
+  port: ${DB_PORT:5432}
+  name: "${DB_NAME:myapp_db}"
+  username: "${DB_USER:admin}"
+  password: "${DB_PASSWORD}"   # MUST be set via environment variable
+  max_connections: 100
+  ssl: false                   # true for production
+
+# ===============================
+# Logging Configuration
+# ===============================
+logging:
+  level: "INFO"                # DEBUG | INFO | WARN | ERROR
+  file: "logs/app.log"
+  rotate: true
+  max_size_mb: 10
+  max_files: 5
+
+# ===============================
+# Feature Flags
+# ===============================
+features:
+  enable_auth: true
+  enable_cache: true
+  cache_ttl_seconds: 300
+
+# ===============================
+# Security Settings
+# ===============================
+security:
+  jwt_secret: "${JWT_SECRET}"  # REQUIRED
+  token_expiry_minutes: 60

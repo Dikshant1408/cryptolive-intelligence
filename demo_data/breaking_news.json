@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "last_updated": "2024-01-15T18:30:00Z",
+    "total_stories": 3,
+    "source_type": "breaking_news_feed",
+    "version": "1.0"
+  },
+  "breaking_news": [
+    {
+      "id": 1,
+      "headline": "Major Earthquake Strikes Pacific Coast",
+      "summary": "A 7.2 magnitude earthquake hit the Pacific coastline early this morning, prompting tsunami warnings across the region.",
+      "timestamp": "2024-01-15T06:30:00Z",
+      "category": "natural_disaster",
+      "priority": "urgent",
+      "location": {
+        "name": "Pacific Coast",
+        "region": "Pacific"
+      },
+      "source": {
+        "name": "National Weather Service",
+        "type": "government"
+      }
+    },
+    {
+      "id": 2,
+      "headline": "Tech Giant Announces Revolutionary AI Breakthrough",
+      "summary": "A leading technology company unveils a new artificial intelligence system capable of solving complex scientific problems.",
+      "timestamp": "2024-01-15T14:45:00Z",
+      "category": "technology",
+      "priority": "high",
+      "location": {
+        "name": "Silicon Valley",
+        "region": "California, USA"
+      },
+      "source": {
+        "name": "Tech News Network",
+        "type": "media"
+      }
+    },
+    {
+      "id": 3,
+      "headline": "International Climate Summit Reaches Historic Agreement",
+      "summary": "World leaders sign an unprecedented climate accord with binding emissions targets for participating nations.",
+      "timestamp": "2024-01-15T18:20:00Z",
+      "category": "environment",
+      "priority": "high",
+      "location": {
+        "name": "Geneva",
+        "country": "Switzerland"
+      },
+      "source": {
+        "name": "Global News Wire",
+        "type": "media"
+      }
+    }
+  ]
+}
